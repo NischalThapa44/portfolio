@@ -1,0 +1,56 @@
+---
+import { PERSONAL_INFO } from "../../data/personal";
+import Section from "../UI/Section.astro";
+---
+
+<Section id="contact" title="Get in Touch" titleClassName="mb-8">
+    <p
+        class="text-xl text-gray-400 mb-16 text-center max-w-2xl font-light"
+        data-aos="fade-up"
+        data-aos-delay="200"
+    >
+        I'm always open to discussing new projects, creative ideas or
+        opportunities to be part of your visions.
+    </p>
+
+    <!-- Links -->
+    <div
+        class="grid w-full max-w-3xl grid-cols-1 gap-4 md:grid-cols-2 mb-10"
+        data-aos="fade-up"
+        data-aos-delay="300"
+    >
+        <a
+            href={`tel:${PERSONAL_INFO.phone}`}
+            class="rounded-2xl border border-white/10 bg-white/5 px-6 py-5 text-center transition-colors hover:bg-white/10"
+        >
+            <p class="text-sm uppercase tracking-[0.2em] text-gray-400">Phone</p>
+            <p class="mt-2 text-lg font-semibold text-white">{PERSONAL_INFO.phone}</p>
+        </a>
+        <div class="rounded-2xl border border-white/10 bg-white/5 px-6 py-5 text-center">
+            <p class="text-sm uppercase tracking-[0.2em] text-gray-400">Address</p>
+            <p class="mt-2 text-lg font-semibold text-white">{PERSONAL_INFO.address}</p>
+        </div>
+    </div>
+
+    <div
+        class="w-full max-w-xl space-y-6"
+        data-aos="fade-up"
+        data-aos-delay="400"
+    >
+        {
+            PERSONAL_INFO.socialLinks &&
+                PERSONAL_INFO.socialLinks
+                    .filter((link) => link.label !== "Email")
+                    .map((link) => (
+                        <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="block font-bold w-full rounded-xl bg-[#140d7c] hover:bg-[#0f0a55] drop-shadow-[5px_5px_0_#870deb] px-6 py-4 text-center text-white"
+                        >
+                            {link.label}
+                        </a>
+                    ))
+        }
+    </div>
+</Section>
